@@ -6,7 +6,7 @@
 /*   By: lfiorell <lfiorell@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 11:23:44 by lfiorell          #+#    #+#             */
-/*   Updated: 2026/04/07 15:20:48 by lfiorell         ###   ########.fr       */
+/*   Updated: 2026/04/07 15:33:25 by lfiorell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,12 @@
 
 static void printLine(const char* label, const std::string& value) {
   const int width = 20;
-  int len = static_cast<int>(std::strlen(label));
+  std::size_t len = std::strlen(label);
 
   std::cout << "│ " << label;
   if (len < width) {
     std::cout << ' ';
-    for (int i = 0; i < width - len - 1; ++i) std::cout << "┈";
+    for (std::size_t i = 0; i < width - len - 1; ++i) std::cout << "┈";
   }
   std::cout << "┈┈─╊┉ " << value << std::endl;
 }
