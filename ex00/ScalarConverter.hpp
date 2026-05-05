@@ -19,26 +19,14 @@ class SpecialLiteral {
  public:
   const char* str;
 
-  SpecialLiteral(const char* s, float f)
-      : str(s), isFloat(true), floatValue(f) {}
-  SpecialLiteral(const char* s, double d)
-      : str(s), isFloat(false), doubleValue(d) {}
-  ~SpecialLiteral() {}
+  SpecialLiteral(const char* s, float f);
+  SpecialLiteral(const char* s, double d);
+  ~SpecialLiteral();
 
   // Getter
-  bool getIsFloat() const { return isFloat; }
-  float getFloatValue() const {
-    if (!isFloat) {
-      return static_cast<float>(doubleValue);
-    }
-    return floatValue;
-  }
-  double getDoubleValue() const {
-    if (isFloat) {
-      return static_cast<double>(floatValue);
-    }
-    return doubleValue;
-  }
+  bool getIsFloat() const;
+  float getFloatValue() const;
+  double getDoubleValue() const;
 
  private:
   bool isFloat;
@@ -51,10 +39,10 @@ class SpecialLiteral {
 class ScalarConverter {
  private:
   // Private constructor + deleted copy ops → class cannot be instantiated
-  ScalarConverter() {}
-  ScalarConverter(const ScalarConverter&) {}
-  ScalarConverter& operator=(const ScalarConverter&) { return *this; }
-  ~ScalarConverter() {}
+  ScalarConverter();
+  ScalarConverter(const ScalarConverter&);
+  ScalarConverter& operator=(const ScalarConverter&);
+  ~ScalarConverter();
 
  public:
   static void convert(const std::string& literal);

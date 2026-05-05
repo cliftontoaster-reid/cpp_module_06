@@ -19,6 +19,40 @@
 #include <cstdlib>
 #include <limits>
 
+SpecialLiteral::SpecialLiteral(const char* s, float f)
+    : str(s), isFloat(true), floatValue(f) {}
+
+SpecialLiteral::SpecialLiteral(const char* s, double d)
+    : str(s), isFloat(false), doubleValue(d) {}
+
+SpecialLiteral::~SpecialLiteral() {}
+
+bool SpecialLiteral::getIsFloat() const { return isFloat; }
+
+float SpecialLiteral::getFloatValue() const {
+  if (!isFloat) {
+    return static_cast<float>(doubleValue);
+  }
+  return floatValue;
+}
+
+double SpecialLiteral::getDoubleValue() const {
+  if (isFloat) {
+    return static_cast<double>(floatValue);
+  }
+  return doubleValue;
+}
+
+ScalarConverter::ScalarConverter() {}
+
+ScalarConverter::ScalarConverter(const ScalarConverter&) {}
+
+ScalarConverter& ScalarConverter::operator=(const ScalarConverter&) {
+  return *this;
+}
+
+ScalarConverter::~ScalarConverter() {}
+
 bool parseIntLiteral(const std::string& literal, int& value) {
   char* end = 0;
   long parsed = 0;
